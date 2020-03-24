@@ -1,0 +1,19 @@
+# GCCLIB Change LOG
+
+### 0.7.5 - 24 Mar 2020
+    F0004 - Refactor CMSEntry - moving complex logic to C
+            Fix Parameter passing (Added Magic EPLIST Marker)
+
+### 0.7.4 - 11 Mar 2020
+    F0003 - (Issue 8) Call Parameter (CMSCommmand) Fixes
+            Restore Registers at program end (CMSEntry)
+
+### 0.7.2 - 1 Mar 2020
+    F0002 - (issue 5) __FSTAT signature update in Headers (comments only)
+            (issue 6) Fix arguments getting mangled from previous runs
+
+### 0.7.1 - 21 Feb 2020
+    F0001 - Automated Build and Install
+
+### <0.7.0
+    Prehistory Versions
