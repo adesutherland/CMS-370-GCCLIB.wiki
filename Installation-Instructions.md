@@ -103,4 +103,19 @@ logoff
 ```
 
 ## Source
-lhlk
+_Note: This script [cmsbuild.sh](https://github.com/adesutherland/CMS-370-GCCLIB/blob/master/cmsbuild.sh) automates this process. It is a Linux shell script and uses [HercControl](https://github.com/adesutherland/HercControl) but it is quite readable and should be considered the definitive process. Make sure you look at the file in the correct branch as it does change._
+
+The build is done by BUILD EXEC this assumes that 
+* the source files have been placed on the F disk and that binaries are to be put on the E drive. 
+* The script uses YATA over the punch to transfer the source files, the other alternative is to use the CMS Source Tape, or other tools that you may have.
+* After the build the E drive contains the same contents as the binary tape.
+* The scripts do the build on the CMSUSER VM.
+
+The build incantation is:
+```
+build
+rename * * e = = e2
+cleanup
+```
+
+After the build you can install by following a version of the instructions above, remembering the the binaries are on the E drive. 
