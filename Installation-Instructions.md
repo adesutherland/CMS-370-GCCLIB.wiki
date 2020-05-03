@@ -6,18 +6,18 @@
 
 2. Use the DASD images provided in the release zip files in [the VM/370 Docker Project](https://github.com/adesutherland/vm-370). It is possible to just replace the 6th DASD file with your own - taking your CMSSUER and files with you.
 
-3. Use the binary tape provided in GCCLIB.zip for each [release](https://github.com/adesutherland/CMS-370-GCCLIB/releases) by this project. See [Binary](#Binary) Section below. This is the recommended approach for CMS users who want to use the tool on their VM/370 system without the need to build from source.
+3. Use the binary tape or VMARC archive provided in GCCLIB.zip for each [release](https://github.com/adesutherland/CMS-370-GCCLIB/releases) by this project. See [Binary](#Binary) Section below. This is the recommended approach for CMS users who want to use the tool on their VM/370 system without the need to build from source.
 
-4. Use the source tape provided in GCCLIB.zip for each [release](https://github.com/adesutherland/CMS-370-GCCLIB/releases) by this project. See [Source](#Source) Section below. This tape is an extract of the source code taken just before the build scripts are run on VM/370. This is the recommended approach for CMS users who want to use the tool on their VM/370 system and wish to build from source.
+4. Use the source tape or VMARC archive provided in GCCLIB.zip for each [release](https://github.com/adesutherland/CMS-370-GCCLIB/releases) by this project. See [Source](#Source) Section below. This is an extract of the source code taken just before the build scripts are run on VM/370. This is the recommended approach for CMS users who want to use the tool on their VM/370 system and wish to build from source.
 
 5. Use the source code archive (zip or tar.gz) for each [release](https://github.com/adesutherland/CMS-370-GCCLIB/releases) by this project. See [Source](#Source) Section below. This archive is an extract of the git source tree taken as part of the release process. File names will need converting to CMS format (e.g. build.exec to BUILD EXEC) and the files need moving to CMS. I use my [YATA](https://github.com/adesutherland/yata) tool designed for this purpose, especially as part of automation. Also see [HercControl](https://github.com/adesutherland/HercControl) which may support your automation needs. There is no particular benefit to this approach over option 4.
 
 6. Download the dynamically generated source code for any branch (especially [develop](https://github.com/adesutherland/CMS-370-GCCLIB/tree/develop) where you can get the latest stable development version). The green button on the right allows you to download source code archive (zip). See [Source](#Source) Section below. File names will need converting to CMS format (e.g. build.exec to BUILD EXEC) and the files need moving to CMS. I use my [YATA](https://github.com/adesutherland/yata) tool designed for this purpose, especially as part of automation. Also see [HercControl](https://github.com/adesutherland/HercControl) which may support your automation needs. This route allows early access to development code. However I do intend to create releases often - the **target** is fortnightly.
 
-7. There has been a number of requests for a VMARC file of the source code. I am willing to do this but it is a question of time needed to alter the build scripts to move a file from CMS, and other priorities. Help with this change would speed up its implementation! :-) 
-
 ## Binary
 _Note: This script [cmsinstall.sh](https://github.com/adesutherland/CMS-370-GCCLIB/blob/master/cmsinstall.sh) automates this process. It is a Linux shell script and uses [HercControl](https://github.com/adesutherland/HercControl) but it is quite readable and should be considered the definitive process. Make sure you look at the file in the correct branch as it does change._
+
+These instructions assume the use of the CMS tape. However these instructions detail where the different files need to be installed and therefore can be modified for different sources (e.g. a VMARCH or mini-disk).
 
 The binary tape contains files that need to placed in different disks as follows.
 
@@ -107,9 +107,9 @@ _Note: This script [cmsbuild.sh](https://github.com/adesutherland/CMS-370-GCCLIB
 
 The build is done by BUILD EXEC this assumes that 
 * the source files have been placed on the F disk and that binaries are to be put on the E drive. 
-* The script uses YATA over the punch to transfer the source files, the other alternative is to use the CMS Source Tape, or other tools that you may have.
+* The script uses YATA over the punch to transfer the source files, the other alternative is to use the CMS Source Tape or VMARC file, or other tools that you may have.
 * After the build the E drive contains the same contents as the binary tape.
-* The scripts do the build on the CMSUSER VM.
+* The scripts do the build on the CMSUSER CMS VM.
 
 The build incantation is:
 ```
