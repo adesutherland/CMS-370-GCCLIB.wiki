@@ -1,5 +1,84 @@
 # GCCLIB Change LOG
 
+### 0.7.16- 26 July 2020
+```
+F0035 - Minor: Explict cast (int to void*) in resmain.c
+      - GIT Config to force LF file line endings
+      - Changed SYSPROF EXEC to fixed record format (Workaround for a argument
+        defect)
+```
+### 0.7.15- 25 July 2020
+```
+F0034 - Update to SYSPROF EXEC to initalise BREXX Anchor
+F0033 - Include Option for Alternative Stub Build (thanks Bob Bolch)
+        See top of MKGCCLIB EXEC and KKGCCMAC EXEC for opton
+      - Changed YATA option to read directly from READER. The archive had
+        too many records for the file system (an OMG moment!), it shows off the
+        new gcclib unix like stream handling, READER is just like any file :-)
+F0032 - Remove EPLIST Magic Marker Hack! True fix done by HRC402DS CMS Mod
+      - Move to builder tag image for builds
+      - Added Argument Test
+```
+### 0.7.14- 22 July 2020
+```
+F0031 - Fix to punchc parameters (thanks Bob Bolch)
+F0030 - Fix r+ mode variable record files so the last record no
+        longer truncated to the existing max record
+        Fix fwrite() in text mode needs now processes newlines
+        Optimiser turned on again!
+```
+### 0.7.13- 19 July 2020
+```
+F0029 - fgethandle() now ignores any lrecl or recfm information
+      - REXX Assist: nextrecLen()
+      - ftell() error code fix
+```
+### 0.7.12- 14 July 2020
+```
+F0028 - REXX ASSISTS:
+          fateof() - is at the end of the file
+          fgethandle() - if the file is open
+          fgetrecs()
+          fgetchars()
+          append() - the oposite of rewind()
+F0027 - Fix SIGTERM handler overwriting User Exit function
+F0026 - Automate Stub Build (C based builder MAKELIB)
+      - Re-entrant version of CMSSYS (Thanks to Bob Bolch)
+      - Re-entrant version of CMSENTRY (Thanks to Bob Bolch)
+      - ABORT announces errno / message
+      - DLMALLOC announces line number of any panic
+      - GCCLIB announces version
+      - GCCLIB sets Stub Anchor in NUCON (NUCRSV7)
+      - Performance tuned DYNSTAK (Thanks to Bob Bolch)
+F0025 - Changed to -O2 optimisation (-O3 seems to have a bug)
+      - Changed code to support -Wall -pedantic -ansi builds
+      - Remove stdout, stdin, stdout, errno, etc. from client library static globals
+      - Removed strtok()'s static variable
+```
+### 0.7.11- 22 June 2020
+```
+F0024 - IO Refactoring / Drivers
+      - Record cache for random record access
+      - Read/Write files
+      - Close files on exit
+      - fix __wrterm() needed on startup
+      - fix fopen() with missing file mode
+      - removed notyet()
+      - setvbuf()/setbuf() Implemented
+      - tmpfile() implemented
+      - putc()/putchar()/getc()/getchar() turned into macros
+      - freopen() Implemented
+      - fread()/fputs()/fgets() no longer just use putc()/getc() - performance
+      - IO Test Suite
+F0023 - Fix for Issue #12 (CMS System Function should be functions not defines)
+F0022 - Fix for Issue #3 (Writing a empty line causes an error)
+F0021 - Fix for Issue #1 (ctype.h has c++ style comments)
+F0020 - Implement atexit()
+F0019 - SIG_DFL, SIG_ERR, SIG_IGN made pointers to non-real functions
+        as per standards and to remove RESLIB linkage issues
+F0018 - printf() fix for string precision of 1 causing the whole string to be
+        printed rather than just one character
+```
 ### 0.7.10- 10 May 2020
 ```
 F0017 - CMSGetFlag(), CMSSetFlag() for HI/TS/TE Immediates
